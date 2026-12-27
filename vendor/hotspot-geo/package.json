@@ -1,0 +1,39 @@
+{
+  "name": "hotspot-geo",
+  "version": "1.0.0",
+  "description": "可独立嵌入的热点地球和地区地图",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./dist/hotspot-geo.js",
+    "./style.css": "./dist/hotspot-geo.css",
+    "./vue": "./src/vue.js",
+    "./client": "./src/client.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "5.24.2",
+    "three": "0.170.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.3.0",
+    "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

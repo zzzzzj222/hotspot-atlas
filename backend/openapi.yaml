@@ -1,0 +1,618 @@
+openapi: 3.0.3
+info:
+  title: 热点中心服务接口
+  version: 1.1.0
+  description: |
+    供宿主后端调用。每个部署只接收一个项目。宿主先确认当前会话的企业、账号和操作权限，
+    再签名发送。浏览器不持有内部密钥，也不能指定租户、用户或数据源地址。
+    所有业务接口返回 JSON，日期时间使用 ISO 8601 格式。请求体最多 8192 字节。
+
+    除 GET /health 外，每次请求同时提供下列六个签名头。签名使用 HMAC-SHA256。
+    密钥取 HOTSPOTS_SECRET 的 UTF-8 字节，至少 32 字节，不作 Base64 解码。
+    按以下顺序拼接七行，每行末尾包括最后一行追加单个 LF 字节，再直接拼接请求体原始字节。
+    无请求体时，签名输入以 nonce 后的 LF 结束。
+
+        大写 HTTP 方法
+        原始路径和查询串
+        X-Hot-Project
+        X-Hot-Tenant
+        X-Hot-User
+        X-Hot-Time
+        X-Hot-Nonce
+
+    路径从 /v1/ 开始，不含主机及协议。有查询串时包括问号，保留原顺序和百分号编码。
+    在序列化 JSON 和编码 URL 之后计算签名，签名后不能改变正文、空白或查询参数顺序。
+    将 MAC 的小写十六进制文本写入 X-Hot-Signature。时钟误差不得超过 90 秒。
+    每次重试均重新生成 nonce 并重新签名。创建订阅超时后先查询确认，避免重复创建。
+servers:
+  - url: http://127.0.0.1:9095
+    description: 本地独立服务。跨主机接入时应使用可信内网及 TLS。
+security:
+  - Project: []
+    Tenant: []
+    User: []
+    Time: []
+    Nonce: []
+    Signature: []
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: 检查服务进程是否可用
+      description: 采集状态请另查 /v1/sources。
+      security: []
+      responses:
+        '200':
+          description: 服务可响应
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, enum: [UP]}
+  /v1/sources:
+    get:
+      operationId: listSources
+      summary: 获取当前启用的来源及采集状态
+      responses:
+        '200':
+          description: 来源列表。没有启用的来源时返回空数组。
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Source'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/snapshot:
+    get:
+      operationId: getSnapshot
+      summary: 读取热点图谱样本和来源状态
+      description: 按综合热度排序，跨来源去重。total 是时间窗内的去重总量，items 最多返回排名前 3000 条。
+      parameters:
+        - name: hours
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 120, default: 24}
+      responses:
+        '200':
+          description: 来源状态和图谱样本
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, sources, total, limit, hours, generatedAt]
+                properties:
+                  items: {type: array, maxItems: 3000, items: {$ref: '#/components/schemas/Story'}}
+                  sources: {type: array, items: {$ref: '#/components/schemas/Source'}}
+                  total: {type: integer, format: int64}
+                  limit: {type: integer}
+                  hours: {type: integer}
+                  generatedAt: {type: string, format: date-time}
+        '400': {description: 时间范围无效}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/briefing:
+    get:
+      operationId: getBriefing
+      summary: 获取近 72 小时的实时热点摘要
+      description: 升温优先，最新组剔除重复话题。宿主自行管理日报期次和读者权限。仅使用公开目录，无模型调用。
+      responses:
+        '200':
+          description: 两组各最多三条，保留来源署名。
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [latest, rising]
+                properties:
+                  latest: {type: array, maxItems: 3, items: {$ref: '#/components/schemas/BriefItem'}}
+                  rising: {type: array, maxItems: 3, items: {$ref: '#/components/schemas/BriefItem'}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/locations:
+    get:
+      operationId: listLocations
+      summary: 汇总全部匹配热点标题中提到的地点
+      description: |
+        使用与热点列表一致的筛选条件，统计全部匹配记录。每条热点在每个地点和上级地点各计一次。
+        同一条热点可涉及多个地点，各地点条数不能直接相加。未识别到地点的标题不参与汇总。
+        按条数降序、地点 ID 升序排列。地点来自标题文字匹配，不能据此确认事件发生地。
+      parameters:
+        - $ref: '#/components/parameters/Source'
+        - $ref: '#/components/parameters/Keyword'
+        - $ref: '#/components/parameters/Category'
+        - $ref: '#/components/parameters/Hours'
+        - $ref: '#/components/parameters/Sort'
+      responses:
+        '200':
+          description: 地点及其关联的热点条数，无匹配时返回空数组。
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/Place'
+                    - type: object
+                      required: [count]
+                      properties:
+                        count: {type: integer, format: int64, minimum: 1}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/hotspots:
+    get:
+      operationId: listHotspots
+      summary: 分页查找热点或按 ID 定位
+      description: |
+        hot 在全部来源中先合并同一事件，按综合热度、最近有效观测时间降序排列，最后按 ID 升序。
+        指定来源时 hot 保留原始指标排序。rising 按各来源内的增量排序后交错显示。
+        latest 和 new 按观测时间降序排列。
+        surge 和 coverage 仅包含 GDELT 中文报道。新出现、短时增长和集中报道仅用于查询。
+        不同来源的指标含义不同。指定非空 id 后跳过来源、关键词、分类、时间窗和上升条件，
+        仍限制在近 120 小时内的启用来源中，并应用指定的地点条件。找不到时返回空页。
+      parameters:
+        - $ref: '#/components/parameters/Source'
+        - $ref: '#/components/parameters/Keyword'
+        - $ref: '#/components/parameters/Category'
+        - $ref: '#/components/parameters/Hours'
+        - $ref: '#/components/parameters/Sort'
+        - name: location
+          in: query
+          description: 按 /v1/locations 的地点 ID 筛选，包含其下级地点。在榜单原顺序中筛选后分页。
+          schema: {$ref: '#/components/schemas/LocationId'}
+          example: cn-hangzhou
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - name: id
+          in: query
+          schema: {type: string, pattern: '^(?:[a-f0-9]{64})?$', default: ''}
+      responses:
+        '200': {$ref: '#/components/responses/HotspotPage'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/hotspots/{id}/history:
+    get:
+      operationId: hotspotHistory
+      summary: 查询近五天的热点趋势
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {$ref: '#/components/schemas/StoryId'}
+      responses:
+        '200':
+          description: 数据按观察时间升序排列。无采样的时间点不会补零。
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [at, value]
+                  properties:
+                    at: {type: string, format: date-time}
+                    value: {type: integer, format: int64}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/Missing'}
+  /v1/subscriptions:
+    get:
+      operationId: listSubscriptions
+      summary: 列出本人订阅，最近修改的排在前面
+      responses:
+        '200':
+          description: 包含已暂停的订阅。
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Subscription'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+    post:
+      operationId: createSubscription
+      summary: 创建个人订阅
+      description: 首次采集仅建立基线。订阅生效后按新入库的有效批次产生提醒。
+      requestBody: {$ref: '#/components/requestBodies/Rule'}
+      responses:
+        '200': {$ref: '#/components/responses/Saved'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+  /v1/subscriptions/preview:
+    post:
+      operationId: previewSubscription
+      summary: 预览规则在近 72 小时内匹配的热点
+      description: |
+        只读预览，返回第 1 页，最多 10 条。按来源、关注词和排除词筛选。
+        new 按最新排序，rising 按上升筛选。预览不模拟免打扰、启停和投递去重。
+      requestBody: {$ref: '#/components/requestBodies/Rule'}
+      responses:
+        '200': {$ref: '#/components/responses/HotspotPage'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+  /v1/subscriptions/{id}:
+    parameters:
+      - $ref: '#/components/parameters/RecordId'
+    post:
+      operationId: updateSubscription
+      summary: 完整替换本人的订阅规则
+      description: 暂停或恢复时也应提交完整规则，并调整 enabled。
+      requestBody: {$ref: '#/components/requestBodies/Rule'}
+      responses:
+        '200': {$ref: '#/components/responses/Saved'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/Missing'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+    delete:
+      operationId: removeSubscription
+      summary: 删除本人订阅，保留已生成的提醒
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/Missing'}
+  /v1/alerts:
+    get:
+      operationId: listAlerts
+      summary: 查询本人的热点提醒和未读数
+      description: |
+        过滤已停用的来源。先按创建时间降序，同一毫秒内按提醒 ID 升序。
+        多条提醒可能共用批次时间。完整遍历时应固定 before 并递增 page，
+        避免仅以上一页最后一条的时间作为下一页的严格上界而跳过同批次记录。
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - name: before
+          in: query
+          description: 创建时间的严格上界，Unix 毫秒数。省略表示不设上界。
+          schema: {type: integer, format: int64, minimum: 1}
+      responses:
+        '200':
+          description: 提醒分页
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Alerts'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/alerts/{id}/read:
+    post:
+      operationId: readAlert
+      summary: 将本人的一条提醒标为已读
+      description: 不传请求体。重复调用保留首次已读时间。
+      parameters:
+        - $ref: '#/components/parameters/RecordId'
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/Missing'}
+  /v1/alerts/read-all:
+    post:
+      operationId: readAllAlerts
+      summary: 将本人所有未读提醒标为已读
+      description: 不传请求体。操作不限于当前页。
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+components:
+  securitySchemes:
+    Project:
+      type: apiKey
+      in: header
+      name: X-Hot-Project
+      description: 对应服务端配置的项目 ID，匹配 ^[A-Za-z0-9_-]{1,64}$。
+    Tenant:
+      type: apiKey
+      in: header
+      name: X-Hot-Tenant
+      description: 宿主从会话取得的企业 ID，匹配 ^[a-z0-9][a-z0-9_-]{0,47}$。
+    User:
+      type: apiKey
+      in: header
+      name: X-Hot-User
+      description: 宿主从会话取得的账号 ID，匹配 ^[a-z0-9][a-z0-9_-]{0,63}$。
+    Time:
+      type: apiKey
+      in: header
+      name: X-Hot-Time
+      description: 10 位 Unix 秒数，十进制。
+    Nonce:
+      type: apiKey
+      in: header
+      name: X-Hot-Nonce
+      description: 单次使用的随机值，匹配 ^[a-f0-9-]{32,36}$。推荐小写 UUID v4。
+    Signature:
+      type: apiKey
+      in: header
+      name: X-Hot-Signature
+      description: 按文档开头的规范生成的 64 位小写十六进制签名。
+  parameters:
+    Source:
+      name: source
+      in: query
+      description: 来源或来源下的媒体频道 ID，留空为全部。频道仅按媒体域名过滤已收录报道，不代表该媒体的官方榜单。
+      schema: {type: string, maxLength: 48, default: ''}
+    Keyword:
+      name: keyword
+      in: query
+      description: 标题中包含的文字，匹配时忽略大小写。
+      schema: {type: string, maxLength: 100, default: ''}
+    Category:
+      name: category
+      in: query
+      description: 完整分类名称，留空表示全部。
+      schema: {type: string, maxLength: 40, default: ''}
+      example: 科技
+    Hours:
+      name: hours
+      in: query
+      description: 按最近一次观察时间向前查询的小时数。
+      schema: {type: integer, minimum: 1, maximum: 120, default: 72}
+    Sort:
+      name: sort
+      in: query
+      description: |
+        hot 为综合热榜，指定来源时为该来源原榜。rising 仅显示有可比上期且增量为正的热点，latest 为最近更新。
+        surge 比较相邻两个 15 分钟内的媒体家数，仅返回上期有报道且本期增长的热点。
+        coverage 要求一小时内至少两家媒体报道。new 要求该来源的首次收录时间等于最近观测时间。
+      schema: {type: string, enum: [hot, rising, latest, surge, coverage, new], default: hot}
+    Page:
+      name: page
+      in: query
+      schema: {type: integer, format: int32, minimum: 1, default: 1}
+    Size:
+      name: size
+      in: query
+      schema: {type: integer, format: int32, minimum: 1, maximum: 100, default: 30}
+    RecordId:
+      name: id
+      in: path
+      required: true
+      description: 订阅或提醒的 UUID。
+      schema: {type: string, format: uuid}
+  requestBodies:
+    Rule:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Rule'}
+          example:
+            keyword: 储能
+            exclude: 招聘
+            source: gdelt
+            trigger: new
+            quietStart: '22:00'
+            quietEnd: '08:00'
+            enabled: true
+  responses:
+    Unauthorized:
+      description: 项目或身份字段错误、签名不符、时间超窗或 nonce 已使用。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {message: 请求签名无效或已过期}
+    Invalid:
+      description: 参数、请求体、来源或免打扰时间不合法。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {message: 请检查筛选或订阅条件}
+    Missing:
+      description: 记录不存在或当前账号无权访问。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {message: 该记录不存在或已不可访问}
+    TooLarge:
+      description: 请求体超过 8192 字节，响应无正文。
+    Success:
+      description: 操作完成
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [success]
+            properties:
+              success: {type: boolean, enum: [true]}
+    Saved:
+      description: 已保存的订阅，规则字段与 id 位于同一层。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Subscription'}
+    HotspotPage:
+      description: 热点分页
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/HotspotPage'}
+  schemas:
+    Error:
+      type: object
+      properties:
+        message: {type: string}
+    StoryId:
+      type: string
+      pattern: '^[a-f0-9]{64}$'
+    Metric:
+      type: string
+      enum: [coverage, views, rank, recent]
+      description: coverage 为一小时内不同报道来源数（短时增长榜按单批 15 分钟统计），views 为日浏览量，rank 为平台榜位，recent 为最新收录。
+    Source:
+      type: object
+      required: [id, name, metric, status, intervalMinutes, collecting, batchCount]
+      properties:
+        id: {type: string, maxLength: 48, example: gdelt}
+        name: {type: string, example: GDELT 中文报道}
+        metric: {$ref: '#/components/schemas/Metric'}
+        status: {type: string, enum: [pending, ok, delayed, error]}
+        continuousBatches:
+          type: integer
+          minimum: 0
+          description: 截至最近观测时间连续成功的批次数。媒体最多计 8 批，日榜最多计 2 天，其他来源为 0。
+        missingBatches:
+          type: integer
+          minimum: 0
+          description: 最近 8 个媒体批次或 2 个统计日中缺失的批次数，其他来源为 0。
+        failureReason:
+          type: string
+          nullable: true
+          enum: [timeout, connection, http, parse, storage, unavailable, null]
+          description: 最近一次检查失败的原因类别。检查正常时为空，不返回原始异常信息。
+        collecting:
+          type: boolean
+          description: 当前服务进程正在抓取或写入该来源。等待调度和投递提醒不计入，status 仍表示上次检查结果。
+        batchCount:
+          type: integer
+          format: int64
+          minimum: 0
+          nullable: true
+          description: 最近成功批次中去重后的热点条数。尚无成功批次时为空。抓取失败时保留上次成功批次的数量。
+        observedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: 最近成功观察的批次时间。维基榜使用 UTC 统计日结束时刻。
+        checkedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: 最近一次检查的时间。
+        intervalMinutes: {type: integer, format: int64}
+        channels:
+          type: array
+          description: 近 7 日实际收录的媒体频道。频道 ID 可用于榜单、地点、预览和订阅，原始来源 ID 保持不变。
+          items:
+            type: object
+            required: [id, name, domain]
+            properties:
+              id: {type: string, example: gdelt-baidu}
+              name: {type: string, example: 百度}
+              domain: {type: string, example: baidu.com}
+    BriefItem:
+      type: object
+      required: [id, title, source, sourceName, observedAt, metric, value, delta]
+      properties:
+        id: {$ref: '#/components/schemas/StoryId'}
+        title: {type: string}
+        source: {type: string}
+        sourceName: {type: string}
+        observedAt: {type: string, format: date-time}
+        metric: {$ref: '#/components/schemas/Metric'}
+        value: {type: integer, format: int64}
+        delta: {type: integer, format: int64, nullable: true}
+    LocationId:
+      type: string
+      pattern: '^[a-z0-9-]{1,48}$'
+    Place:
+      type: object
+      required: [id, name, kind, parentId, lat, lon]
+      properties:
+        id: {$ref: '#/components/schemas/LocationId'}
+        name: {type: string, example: 杭州}
+        kind: {type: string, enum: [country, region, city, district]}
+        parentId: {type: string, nullable: true, description: 上级地点 ID。没有上级时为空。}
+        lat: {type: number, format: double, minimum: -90, maximum: 90}
+        lon: {type: number, format: double, minimum: -180, maximum: 180}
+    HeatIndex:
+      type: object
+      description: |
+        全来源综合热榜的事件级分值。五项按各自上限换算，四舍五入到一位小数后加总。
+        时效分每 12 小时减半，其余贡献在对应记录超过 12 小时后每 12 小时减半。
+        跨来源时取各项最高贡献并单独计算传播分。原始指标和历史记录仍属于展示的那条记录。
+      required: [score, reach, growth, spread, freshness, persistence, sourceCount, trend]
+      properties:
+        score: {type: number, minimum: 0, maximum: 100, example: 67.5, description: 五项贡献之和}
+        reach: {type: number, minimum: 0, maximum: 30, description: 来源影响力，按媒体家数、日浏览量或榜位换算}
+        growth: {type: number, minimum: 0, maximum: 25, description: 增长速度，仅对有可比上期的正增量计分}
+        spread: {type: number, minimum: 0, maximum: 20, description: 跨来源传播，第二和第三个来源分别最多贡献 10 分}
+        freshness: {type: number, minimum: 0, maximum: 15, description: 时效性}
+        persistence: {type: number, minimum: 0, maximum: 10, description: 持续关注，取决于近四个周期实际出现次数}
+        sourceCount: {type: integer, minimum: 1, description: 当前筛选范围内收录该事件的独立数据源数}
+        trend:
+          type: string
+          enum: [surging, rising, steady, falling, new, unknown]
+          description: 增长分至少 20 分表示爆发，其余依实际增量标注升温、持平、回落。首次收录和缺少基线分别为 new 和 unknown。
+    Story:
+      type: object
+      required: [id, title, url, source, sourceName, category, metric, value, observedAt, publisher, locations]
+      properties:
+        id: {$ref: '#/components/schemas/StoryId'}
+        title: {type: string}
+        url: {type: string, description: 原文链接}
+        source: {type: string}
+        sourceName: {type: string}
+        sourceNames:
+          type: array
+          items: {type: string}
+          description: 跨源合并后的来源名称，首项为本条指标的所属来源。各平台数值及历史独立计算。
+        category: {type: string}
+        heat: {$ref: '#/components/schemas/HeatIndex'}
+        metric: {$ref: '#/components/schemas/Metric'}
+        value: {type: integer, format: int64}
+        delta:
+          type: integer
+          format: int64
+          nullable: true
+          description: 正值表示热度上升。榜位按旧名次减新名次计算。没有可靠对照时为空。
+        comparisonMinutes:
+          type: integer
+          nullable: true
+          description: 计算增量时相邻两个周期各自的分钟数。媒体按连续批次取 15、30 或 60，短时增长固定 15，日榜为 1440。没有可比数据或平台榜位时为空。
+        observedAt: {type: string, format: date-time}
+        publisher: {type: string, description: 媒体域名或供稿平台}
+        locations:
+          type: array
+          description: 标题中识别出的最具体地点，不重复列出其上级。未识别时为空数组。
+          items: {$ref: '#/components/schemas/Place'}
+    HotspotPage:
+      type: object
+      required: [records, total, page, size]
+      properties:
+        records:
+          type: array
+          items: {$ref: '#/components/schemas/Story'}
+        total: {type: integer, format: int64}
+        page: {type: integer}
+        size: {type: integer}
+    QuietTime:
+      type: string
+      pattern: '^(?:([01][0-9]|2[0-3]):[0-5][0-9])?$'
+      default: ''
+      description: 北京时间 HH:mm。起止必须同时为空或同时填写且不同，可跨越午夜，含起点不含终点。
+    Rule:
+      type: object
+      required: [keyword, trigger, enabled]
+      properties:
+        keyword: {type: string, minLength: 1, maxLength: 60, description: 标题需包含的非空白文字}
+        exclude: {type: string, maxLength: 60, default: '', description: 标题包含该文字时跳过}
+        source: {type: string, maxLength: 48, default: '', description: 来源或媒体频道 ID，空串表示全部}
+        trigger: {type: string, enum: [new, rising], description: new 仅首次收录，rising 仅在指标向好时命中}
+        quietStart: {$ref: '#/components/schemas/QuietTime'}
+        quietEnd: {$ref: '#/components/schemas/QuietTime'}
+        enabled: {type: boolean}
+    Subscription:
+      allOf:
+        - $ref: '#/components/schemas/Rule'
+        - type: object
+          required: [id]
+          properties:
+            id: {type: string, format: uuid}
+    Alert:
+      type: object
+      required: [id, title, content, targetId, createdAt, targetType, accessible]
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        content: {type: string}
+        targetId: {$ref: '#/components/schemas/StoryId'}
+        createdAt: {type: string, format: date-time}
+        readAt: {type: string, format: date-time, nullable: true}
+        targetType: {type: string, enum: [HOTSPOT]}
+        accessible: {type: boolean, description: 目标热点过期时为 false，原提醒保留且可标记已读}
+    Alerts:
+      type: object
+      required: [records, total, unread, enabled]
+      properties:
+        records:
+          type: array
+          items: {$ref: '#/components/schemas/Alert'}
+        total: {type: integer, format: int64, description: 符合 before 条件的提醒总数}
+        unread: {type: integer, format: int64, description: 全部可见来源的未读数，不受 before 限制}
+        enabled: {type: boolean}

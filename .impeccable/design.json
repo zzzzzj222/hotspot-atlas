@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T06:58:23Z",
+  "title": "Design System: 观潮",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "displayName": "操作蓝",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0606 263.8)",
+          "oklch(26% 0.1192 263.8)",
+          "oklch(38% 0.1736 263.8)",
+          "oklch(49% 0.2091 263.8)",
+          "oklch(61% 0.2091 263.8)",
+          "oklch(72% 0.1673 263.8)",
+          "oklch(84% 0.1025 263.8)",
+          "oklch(95% 0.0418 263.8)"
+        ]
+      },
+      "soft": {
+        "displayName": "选中底色",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0066 266.9)",
+          "oklch(26% 0.0130 266.9)",
+          "oklch(38% 0.0189 266.9)",
+          "oklch(49% 0.0228 266.9)",
+          "oklch(61% 0.0228 266.9)",
+          "oklch(72% 0.0183 266.9)",
+          "oklch(84% 0.0112 266.9)",
+          "oklch(95% 0.0046 266.9)"
+        ]
+      },
+      "ink": {
+        "displayName": "主标题",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0158 261.4)",
+          "oklch(26% 0.0311 261.4)",
+          "oklch(38% 0.0453 261.4)",
+          "oklch(49% 0.0546 261.4)",
+          "oklch(61% 0.0546 261.4)",
+          "oklch(72% 0.0437 261.4)",
+          "oklch(84% 0.0267 261.4)",
+          "oklch(95% 0.0109 261.4)"
+        ]
+      },
+      "text": {
+        "displayName": "正文",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0125 256.5)",
+          "oklch(26% 0.0246 256.5)",
+          "oklch(38% 0.0359 256.5)",
+          "oklch(49% 0.0432 256.5)",
+          "oklch(61% 0.0432 256.5)",
+          "oklch(72% 0.0346 256.5)",
+          "oklch(84% 0.0212 256.5)",
+          "oklch(95% 0.0086 256.5)"
+        ]
+      },
+      "muted": {
+        "displayName": "说明文字",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0122 258.4)",
+          "oklch(26% 0.0241 258.4)",
+          "oklch(38% 0.0351 258.4)",
+          "oklch(49% 0.0422 258.4)",
+          "oklch(61% 0.0422 258.4)",
+          "oklch(72% 0.0338 258.4)",
+          "oklch(84% 0.0207 258.4)",
+          "oklch(95% 0.0084 258.4)"
+        ]
+      },
+      "faint": {
+        "displayName": "次要标记",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0114 258.9)",
+          "oklch(26% 0.0225 258.9)",
+          "oklch(38% 0.0327 258.9)",
+          "oklch(49% 0.0394 258.9)",
+          "oklch(61% 0.0394 258.9)",
+          "oklch(72% 0.0315 258.9)",
+          "oklch(84% 0.0193 258.9)",
+          "oklch(95% 0.0079 258.9)"
+        ]
+      },
+      "ground": {
+        "displayName": "画布",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0021 260.7)",
+          "oklch(26% 0.0042 260.7)",
+          "oklch(38% 0.0061 260.7)",
+          "oklch(49% 0.0074 260.7)",
+          "oklch(61% 0.0074 260.7)",
+          "oklch(72% 0.0059 260.7)",
+          "oklch(84% 0.0036 260.7)",
+          "oklch(95% 0.0015 260.7)"
+        ]
+      },
+      "paper": {
+        "displayName": "面板",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "tint": {
+        "displayName": "浅衬底",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0021 260.7)",
+          "oklch(26% 0.0042 260.7)",
+          "oklch(38% 0.0061 260.7)",
+          "oklch(49% 0.0074 260.7)",
+          "oklch(61% 0.0074 260.7)",
+          "oklch(72% 0.0059 260.7)",
+          "oklch(84% 0.0036 260.7)",
+          "oklch(95% 0.0015 260.7)"
+        ]
+      },
+      "line": {
+        "displayName": "分隔线",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0040 258.3)",
+          "oklch(26% 0.0079 258.3)",
+          "oklch(38% 0.0115 258.3)",
+          "oklch(49% 0.0138 258.3)",
+          "oklch(61% 0.0138 258.3)",
+          "oklch(72% 0.0110 258.3)",
+          "oklch(84% 0.0068 258.3)",
+          "oklch(95% 0.0028 258.3)"
+        ]
+      },
+      "grid": {
+        "displayName": "点阵",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0064 256.7)",
+          "oklch(26% 0.0125 256.7)",
+          "oklch(38% 0.0182 256.7)",
+          "oklch(49% 0.0219 256.7)",
+          "oklch(61% 0.0219 256.7)",
+          "oklch(72% 0.0175 256.7)",
+          "oklch(84% 0.0107 256.7)",
+          "oklch(95% 0.0044 256.7)"
+        ]
+      },
+      "link": {
+        "displayName": "同现线",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0186 260.0)",
+          "oklch(26% 0.0365 260.0)",
+          "oklch(38% 0.0531 260.0)",
+          "oklch(49% 0.0640 260.0)",
+          "oklch(61% 0.0640 260.0)",
+          "oklch(72% 0.0512 260.0)",
+          "oklch(84% 0.0314 260.0)",
+          "oklch(95% 0.0128 260.0)"
+        ]
+      },
+      "graphtext": {
+        "displayName": "关键词文字",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0144 259.1)",
+          "oklch(26% 0.0283 259.1)",
+          "oklch(38% 0.0412 259.1)",
+          "oklch(49% 0.0496 259.1)",
+          "oklch(61% 0.0496 259.1)",
+          "oklch(72% 0.0397 259.1)",
+          "oklch(84% 0.0243 259.1)",
+          "oklch(95% 0.0099 259.1)"
+        ]
+      },
+      "blue-night": {
+        "displayName": "操作蓝 · 深色",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0348 262.4)",
+          "oklch(26% 0.0683 262.4)",
+          "oklch(38% 0.0995 262.4)",
+          "oklch(49% 0.1199 262.4)",
+          "oklch(61% 0.1199 262.4)",
+          "oklch(72% 0.0959 262.4)",
+          "oklch(84% 0.0588 262.4)",
+          "oklch(95% 0.0240 262.4)"
+        ]
+      },
+      "soft-night": {
+        "displayName": "选中底色 · 深色",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0230 260.4)",
+          "oklch(26% 0.0453 260.4)",
+          "oklch(38% 0.0659 260.4)",
+          "oklch(49% 0.0794 260.4)",
+          "oklch(61% 0.0794 260.4)",
+          "oklch(72% 0.0635 260.4)",
+          "oklch(84% 0.0389 260.4)",
+          "oklch(95% 0.0159 260.4)"
+        ]
+      },
+      "ink-night": {
+        "displayName": "主标题 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0050 264.5)",
+          "oklch(26% 0.0099 264.5)",
+          "oklch(38% 0.0144 264.5)",
+          "oklch(49% 0.0173 264.5)",
+          "oklch(61% 0.0173 264.5)",
+          "oklch(72% 0.0139 264.5)",
+          "oklch(84% 0.0085 264.5)",
+          "oklch(95% 0.0035 264.5)"
+        ]
+      },
+      "text-night": {
+        "displayName": "正文 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0088 256.0)",
+          "oklch(26% 0.0172 256.0)",
+          "oklch(38% 0.0250 256.0)",
+          "oklch(49% 0.0302 256.0)",
+          "oklch(61% 0.0302 256.0)",
+          "oklch(72% 0.0241 256.0)",
+          "oklch(84% 0.0148 256.0)",
+          "oklch(95% 0.0060 256.0)"
+        ]
+      },
+      "muted-night": {
+        "displayName": "说明文字 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0117 257.9)",
+          "oklch(26% 0.0231 257.9)",
+          "oklch(38% 0.0336 257.9)",
+          "oklch(49% 0.0405 257.9)",
+          "oklch(61% 0.0405 257.9)",
+          "oklch(72% 0.0324 257.9)",
+          "oklch(84% 0.0199 257.9)",
+          "oklch(95% 0.0081 257.9)"
+        ]
+      },
+      "faint-night": {
+        "displayName": "次要标记 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0147 261.9)",
+          "oklch(26% 0.0288 261.9)",
+          "oklch(38% 0.0420 261.9)",
+          "oklch(49% 0.0506 261.9)",
+          "oklch(61% 0.0506 261.9)",
+          "oklch(72% 0.0405 261.9)",
+          "oklch(84% 0.0248 261.9)",
+          "oklch(95% 0.0101 261.9)"
+        ]
+      },
+      "ground-night": {
+        "displayName": "画布 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0120 262.2)",
+          "oklch(26% 0.0236 262.2)",
+          "oklch(38% 0.0344 262.2)",
+          "oklch(49% 0.0414 262.2)",
+          "oklch(61% 0.0414 262.2)",
+          "oklch(72% 0.0331 262.2)",
+          "oklch(84% 0.0203 262.2)",
+          "oklch(95% 0.0083 262.2)"
+        ]
+      },
+      "paper-night": {
+        "displayName": "面板 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0141 259.9)",
+          "oklch(26% 0.0276 259.9)",
+          "oklch(38% 0.0402 259.9)",
+          "oklch(49% 0.0485 259.9)",
+          "oklch(61% 0.0485 259.9)",
+          "oklch(72% 0.0388 259.9)",
+          "oklch(84% 0.0238 259.9)",
+          "oklch(95% 0.0097 259.9)"
+        ]
+      },
+      "tint-night": {
+        "displayName": "浅衬底 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0154 258.6)",
+          "oklch(26% 0.0304 258.6)",
+          "oklch(38% 0.0442 258.6)",
+          "oklch(49% 0.0533 258.6)",
+          "oklch(61% 0.0533 258.6)",
+          "oklch(72% 0.0426 258.6)",
+          "oklch(84% 0.0261 258.6)",
+          "oklch(95% 0.0107 258.6)"
+        ]
+      },
+      "line-night": {
+        "displayName": "分隔线 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0161 256.9)",
+          "oklch(26% 0.0316 256.9)",
+          "oklch(38% 0.0460 256.9)",
+          "oklch(49% 0.0555 256.9)",
+          "oklch(61% 0.0555 256.9)",
+          "oklch(72% 0.0444 256.9)",
+          "oklch(84% 0.0272 256.9)",
+          "oklch(95% 0.0111 256.9)"
+        ]
+      },
+      "grid-night": {
+        "displayName": "点阵 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0154 256.5)",
+          "oklch(26% 0.0302 256.5)",
+          "oklch(38% 0.0440 256.5)",
+          "oklch(49% 0.0530 256.5)",
+          "oklch(61% 0.0530 256.5)",
+          "oklch(72% 0.0424 256.5)",
+          "oklch(84% 0.0260 256.5)",
+          "oklch(95% 0.0106 256.5)"
+        ]
+      },
+      "link-night": {
+        "displayName": "同现线 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0211 259.3)",
+          "oklch(26% 0.0415 259.3)",
+          "oklch(38% 0.0604 259.3)",
+          "oklch(49% 0.0728 259.3)",
+          "oklch(61% 0.0728 259.3)",
+          "oklch(72% 0.0582 259.3)",
+          "oklch(84% 0.0356 259.3)",
+          "oklch(95% 0.0146 259.3)"
+        ]
+      },
+      "graphtext-night": {
+        "displayName": "关键词文字 · 深色",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0048 259.4)",
+          "oklch(26% 0.0094 259.4)",
+          "oklch(38% 0.0137 259.4)",
+          "oklch(49% 0.0165 259.4)",
+          "oklch(61% 0.0165 259.4)",
+          "oklch(72% 0.0132 259.4)",
+          "oklch(84% 0.0081 259.4)",
+          "oklch(95% 0.0033 259.4)"
+        ]
+      },
+      "social": {
+        "displayName": "社会民生",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0550 260.5)",
+          "oklch(26% 0.1082 260.5)",
+          "oklch(38% 0.1575 260.5)",
+          "oklch(49% 0.1898 260.5)",
+          "oklch(61% 0.1898 260.5)",
+          "oklch(72% 0.1518 260.5)",
+          "oklch(84% 0.0930 260.5)",
+          "oklch(95% 0.0380 260.5)"
+        ]
+      },
+      "social-hub": {
+        "displayName": "社会民生分类圆",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0529 261.2)",
+          "oklch(26% 0.1040 261.2)",
+          "oklch(38% 0.1514 261.2)",
+          "oklch(49% 0.1825 261.2)",
+          "oklch(61% 0.1825 261.2)",
+          "oklch(72% 0.1460 261.2)",
+          "oklch(84% 0.0894 261.2)",
+          "oklch(95% 0.0365 261.2)"
+        ]
+      },
+      "finance": {
+        "displayName": "财经商业",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0449 56.8)",
+          "oklch(26% 0.0883 56.8)",
+          "oklch(38% 0.1286 56.8)",
+          "oklch(49% 0.1549 56.8)",
+          "oklch(61% 0.1549 56.8)",
+          "oklch(72% 0.1240 56.8)",
+          "oklch(84% 0.0759 56.8)",
+          "oklch(95% 0.0310 56.8)"
+        ]
+      },
+      "finance-hub": {
+        "displayName": "财经商业分类圆",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0439 48.8)",
+          "oklch(26% 0.0863 48.8)",
+          "oklch(38% 0.1256 48.8)",
+          "oklch(49% 0.1514 48.8)",
+          "oklch(61% 0.1514 48.8)",
+          "oklch(72% 0.1211 48.8)",
+          "oklch(84% 0.0742 48.8)",
+          "oklch(95% 0.0303 48.8)"
+        ]
+      },
+      "tech": {
+        "displayName": "科技数码",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0590 296.5)",
+          "oklch(26% 0.1159 296.5)",
+          "oklch(38% 0.1688 296.5)",
+          "oklch(49% 0.2034 296.5)",
+          "oklch(61% 0.2034 296.5)",
+          "oklch(72% 0.1627 296.5)",
+          "oklch(84% 0.0997 296.5)",
+          "oklch(95% 0.0407 296.5)"
+        ]
+      },
+      "tech-hub": {
+        "displayName": "科技数码分类圆",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0592 296.3)",
+          "oklch(26% 0.1164 296.3)",
+          "oklch(38% 0.1694 296.3)",
+          "oklch(49% 0.2041 296.3)",
+          "oklch(61% 0.2041 296.3)",
+          "oklch(72% 0.1633 296.3)",
+          "oklch(84% 0.1000 296.3)",
+          "oklch(95% 0.0408 296.3)"
+        ]
+      },
+      "world": {
+        "displayName": "国际动态",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0322 192.5)",
+          "oklch(26% 0.0633 192.5)",
+          "oklch(38% 0.0922 192.5)",
+          "oklch(49% 0.1111 192.5)",
+          "oklch(61% 0.1111 192.5)",
+          "oklch(72% 0.0889 192.5)",
+          "oklch(84% 0.0544 192.5)",
+          "oklch(95% 0.0222 192.5)"
+        ]
+      },
+      "world-hub": {
+        "displayName": "国际动态分类圆",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0267 189.9)",
+          "oklch(26% 0.0524 189.9)",
+          "oklch(38% 0.0763 189.9)",
+          "oklch(49% 0.0919 189.9)",
+          "oklch(61% 0.0919 189.9)",
+          "oklch(72% 0.0735 189.9)",
+          "oklch(84% 0.0450 189.9)",
+          "oklch(95% 0.0184 189.9)"
+        ]
+      },
+      "culture": {
+        "displayName": "文体娱乐",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0503 358.7)",
+          "oklch(26% 0.0989 358.7)",
+          "oklch(38% 0.1441 358.7)",
+          "oklch(49% 0.1736 358.7)",
+          "oklch(61% 0.1736 358.7)",
+          "oklch(72% 0.1389 358.7)",
+          "oklch(84% 0.0851 358.7)",
+          "oklch(95% 0.0347 358.7)"
+        ]
+      },
+      "culture-hub": {
+        "displayName": "文体娱乐分类圆",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0538 0.7)",
+          "oklch(26% 0.1056 0.7)",
+          "oklch(38% 0.1538 0.7)",
+          "oklch(49% 0.1853 0.7)",
+          "oklch(61% 0.1853 0.7)",
+          "oklch(72% 0.1483 0.7)",
+          "oklch(84% 0.0908 0.7)",
+          "oklch(95% 0.0371 0.7)"
+        ]
+      },
+      "ecology": {
+        "displayName": "生态环境",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0403 147.7)",
+          "oklch(26% 0.0792 147.7)",
+          "oklch(38% 0.1154 147.7)",
+          "oklch(49% 0.1390 147.7)",
+          "oklch(61% 0.1390 147.7)",
+          "oklch(72% 0.1112 147.7)",
+          "oklch(84% 0.0681 147.7)",
+          "oklch(95% 0.0278 147.7)"
+        ]
+      },
+      "ecology-hub": {
+        "displayName": "生态环境分类圆",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0370 150.8)",
+          "oklch(26% 0.0727 150.8)",
+          "oklch(38% 0.1059 150.8)",
+          "oklch(49% 0.1276 150.8)",
+          "oklch(61% 0.1276 150.8)",
+          "oklch(72% 0.1021 150.8)",
+          "oklch(84% 0.0625 150.8)",
+          "oklch(95% 0.0255 150.8)"
+        ]
+      },
+      "other": {
+        "displayName": "其他",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0117 258.4)",
+          "oklch(26% 0.0230 258.4)",
+          "oklch(38% 0.0335 258.4)",
+          "oklch(49% 0.0404 258.4)",
+          "oklch(61% 0.0404 258.4)",
+          "oklch(72% 0.0323 258.4)",
+          "oklch(84% 0.0198 258.4)",
+          "oklch(95% 0.0081 258.4)"
+        ]
+      },
+      "other-hub": {
+        "displayName": "其他分类圆",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0157 256.3)",
+          "oklch(26% 0.0309 256.3)",
+          "oklch(38% 0.0449 256.3)",
+          "oklch(49% 0.0542 256.3)",
+          "oklch(61% 0.0542 256.3)",
+          "oklch(72% 0.0433 256.3)",
+          "oklch(84% 0.0265 256.3)",
+          "oklch(95% 0.0108 256.3)"
+        ]
+      },
+      "rank-1": {
+        "displayName": "第1名",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0513 27.5)",
+          "oklch(26% 0.1008 27.5)",
+          "oklch(38% 0.1468 27.5)",
+          "oklch(49% 0.1769 27.5)",
+          "oklch(61% 0.1769 27.5)",
+          "oklch(72% 0.1415 27.5)",
+          "oklch(84% 0.0867 27.5)",
+          "oklch(95% 0.0354 27.5)"
+        ]
+      },
+      "rank-1-night": {
+        "displayName": "第1名 · 深色",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0495 23.5)",
+          "oklch(26% 0.0972 23.5)",
+          "oklch(38% 0.1415 23.5)",
+          "oklch(49% 0.1705 23.5)",
+          "oklch(61% 0.1705 23.5)",
+          "oklch(72% 0.1364 23.5)",
+          "oklch(84% 0.0836 23.5)",
+          "oklch(95% 0.0341 23.5)"
+        ]
+      },
+      "rank-2": {
+        "displayName": "第2名",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0467 42.0)",
+          "oklch(26% 0.0917 42.0)",
+          "oklch(38% 0.1336 42.0)",
+          "oklch(49% 0.1609 42.0)",
+          "oklch(61% 0.1609 42.0)",
+          "oklch(72% 0.1288 42.0)",
+          "oklch(84% 0.0789 42.0)",
+          "oklch(95% 0.0322 42.0)"
+        ]
+      },
+      "rank-2-night": {
+        "displayName": "第2名 · 深色",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0389 52.5)",
+          "oklch(26% 0.0765 52.5)",
+          "oklch(38% 0.1113 52.5)",
+          "oklch(49% 0.1341 52.5)",
+          "oklch(61% 0.1341 52.5)",
+          "oklch(72% 0.1073 52.5)",
+          "oklch(84% 0.0657 52.5)",
+          "oklch(95% 0.0268 52.5)"
+        ]
+      },
+      "rank-3": {
+        "displayName": "第3名",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0338 68.6)",
+          "oklch(26% 0.0665 68.6)",
+          "oklch(38% 0.0969 68.6)",
+          "oklch(49% 0.1167 68.6)",
+          "oklch(61% 0.1167 68.6)",
+          "oklch(72% 0.0934 68.6)",
+          "oklch(84% 0.0572 68.6)",
+          "oklch(95% 0.0233 68.6)"
+        ]
+      },
+      "rank-3-night": {
+        "displayName": "第3名 · 深色",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0413 88.0)",
+          "oklch(26% 0.0811 88.0)",
+          "oklch(38% 0.1181 88.0)",
+          "oklch(49% 0.1423 88.0)",
+          "oklch(61% 0.1423 88.0)",
+          "oklch(72% 0.1139 88.0)",
+          "oklch(84% 0.0697 88.0)",
+          "oklch(95% 0.0285 88.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "页面标题",
+        "purpose": "标识当前视图。"
+      },
+      "title": {
+        "displayName": "分区标题",
+        "purpose": "区分排行和分类分布。"
+      },
+      "body": {
+        "displayName": "资讯标题",
+        "purpose": "展示详情中的原文标题，允许换行。"
+      },
+      "word": {
+        "displayName": "热词",
+        "purpose": "用于排行中的单行词名。"
+      },
+      "count": {
+        "displayName": "计数",
+        "purpose": "在排行右侧对齐各行数字。"
+      },
+      "label": {
+        "displayName": "来源说明",
+        "purpose": "标明分类、篇数和发布方。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "light",
+        "value": "0 5px 24px #2035640b,0 1px 5px #2742700b",
+        "purpose": "浅色面板和悬浮工具。"
+      },
+      {
+        "name": "night",
+        "value": "0 4px 18px #01061240",
+        "purpose": "深色面板和悬浮工具。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "button",
+        "value": "color .15s, background .15s",
+        "purpose": "按钮悬停。"
+      },
+      {
+        "name": "graph",
+        "value": "opacity .23s cubic-bezier(.16,1,.3,1)",
+        "purpose": "突出关联节点和连线。"
+      },
+      {
+        "name": "refresh",
+        "value": "spin 1.6s linear infinite",
+        "purpose": "正在读取快照时旋转。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1130px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-nav",
+        "value": "760px"
+      },
+      {
+        "name": "compact-graph",
+        "value": "590px"
+      },
+      {
+        "name": "narrow",
+        "value": "385px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "图标按钮",
+      "kind": "button",
+      "description": "顶栏切换外观，图标使用当前文字色。",
+      "refersTo": "button-icon",
+      "html": "<button class=\"ds-icon\" aria-label=\"切换深色\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button>",
+      "css": ".ds-icon{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;color:var(--text,#334359);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:color .15s,background .15s;width:34px;height:34px;border-radius:7px}.ds-icon:hover{background:var(--tint,#f3f6fb);color:var(--blue,#275de1)}.ds-icon:focus-visible{outline:2px solid var(--blue,#275de1);outline-offset:2px}.ds-icon:disabled{opacity:.43;cursor:default}@media(prefers-reduced-motion:reduce){.ds-icon{transition:none}}"
+    },
+    {
+      "name": "返回按钮",
+      "kind": "button",
+      "description": "从关联资讯退回上一步。",
+      "refersTo": "button-back",
+      "html": "<button class=\"ds-back\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7 M19 12H5\"/></svg>返回</button>",
+      "css": ".ds-back{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;color:var(--text,#334359);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:color .15s,background .15s;min-height:32px;font-size:14px;font-weight:560;color:var(--blue,#275de1)}.ds-back:hover{color:var(--blue,#275de1)}.ds-back:focus-visible{outline:2px solid var(--blue,#275de1);outline-offset:2px}.ds-back:disabled{opacity:.43;cursor:default}@media(prefers-reduced-motion:reduce){.ds-back{transition:none}}"
+    },
+    {
+      "name": "视图导航",
+      "kind": "nav",
+      "description": "蓝线标出当前视图。",
+      "refersTo": "nav",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主要视图\"><button aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3 M12 12V8\"/></svg>知识图谱</button><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 20V10M12 20V4M6 20V14\"/></svg>热点榜单</button><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54 M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17 M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>热点地图</button></nav>",
+      "css": ".ds-nav{display:flex;gap:clamp(22px,2.6vw,48px);height:70px;background:var(--paper,#fff);border-bottom:1px solid var(--line,#e2e8f1)}.ds-nav button{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;color:var(--text,#334359);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:color .15s,background .15s;font-size:15px;font-weight:530;gap:9px;position:relative;white-space:nowrap}.ds-nav button:hover{color:var(--blue,#275de1)}.ds-nav button:focus-visible{outline:2px solid var(--blue,#275de1);outline-offset:2px}.ds-nav button:disabled{opacity:.43;cursor:default}@media(prefers-reduced-motion:reduce){.ds-nav button{transition:none}}.ds-nav button[aria-current]{color:var(--blue,#275de1);font-weight:650}.ds-nav button[aria-current]::after{content:\"\";position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px 3px 0 0;background:var(--blue,#275de1)}@media(max-width:760px){.ds-nav{gap:8px;height:45px;justify-content:space-around}.ds-nav button{font-size:14px;gap:6px}.ds-nav svg{width:16px;height:16px}}"
+    },
+    {
+      "name": "搜索输入框",
+      "kind": "input",
+      "description": "搜索关键词或资讯。",
+      "refersTo": "search",
+      "html": "<label class=\"ds-search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg><input placeholder=\"搜索关键词、资讯…\" aria-label=\"搜索关键词或资讯\"><kbd>/</kbd></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:9px;color:var(--muted,#62728a);background:var(--tint,#f3f6fb);border-radius:9px;height:38px;width:clamp(190px,18vw,302px);padding:0 10px 0 13px}.ds-search:focus-within{outline:2px solid var(--blue,#275de1)}.ds-search input{border:0;padding:0;outline:none;font:14px -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;flex:1;min-width:0;color:var(--ink,#172641);background:none}.ds-search input::placeholder{color:var(--muted,#62728a)}.ds-search kbd{font:13px/19px system-ui;width:20px;text-align:center;border-radius:4px;border:1px solid var(--line,#e2e8f1);background:var(--paper,#fff)}"
+    },
+    {
+      "name": "时间筛选",
+      "kind": "input",
+      "description": "在图上方切换采集窗口。",
+      "refersTo": "filter",
+      "html": "<label class=\"ds-filter\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16.5 12\"/></svg><select aria-label=\"时间范围\"><option>近 6 小时</option><option selected>近 24 小时</option><option>近 3 天</option><option>近 5 天</option></select><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></label>",
+      "css": ".ds-filter{display:inline-flex;position:relative;align-items:center;background:var(--paper,#fff);border-radius:8px;color:var(--muted,#62728a);box-shadow:var(--elevation,0 5px 24px #2035640b,0 1px 5px #2742700b);}.ds-filter svg{position:absolute;left:13px;pointer-events:none}.ds-filter svg:last-child{left:auto;right:11px}.ds-filter select{font:500 14px -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;color:var(--text,#334359);padding:0 35px 0 37px;appearance:none;field-sizing:content;cursor:pointer;height:39px;border-radius:8px;border:0;background:none}.ds-filter select:hover{color:var(--blue,#275de1)}.ds-filter select:focus-visible{outline:2px solid var(--blue,#275de1);outline-offset:2px}"
+    },
+    {
+      "name": "关联词",
+      "kind": "chip",
+      "description": "词名后面列出相关标题数。",
+      "refersTo": "related",
+      "html": "<button class=\"ds-related\">手机<span>4</span></button>",
+      "css": ".ds-related{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;color:var(--text,#334359);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:color .15s,background .15s;background:var(--tint,#f3f6fb);font-size:13px;padding:7px 10px;border-radius:7px;overflow-wrap:anywhere}.ds-related:hover{background:var(--soft,#e8efff);color:var(--blue,#275de1)}.ds-related:focus-visible{outline:2px solid var(--blue,#275de1);outline-offset:2px}.ds-related:disabled{opacity:.43;cursor:default}@media(prefers-reduced-motion:reduce){.ds-related{transition:none}}.ds-related span{color:var(--muted,#62728a);font-size:12px}"
+    },
+    {
+      "name": "排行行",
+      "kind": "custom",
+      "description": "名次、关键词、分类色条和当前指标分列对齐。",
+      "refersTo": "rank",
+      "html": "<button class=\"ds-rank\"><b>01</b><span>人工智能</span><i></i><strong>71</strong></button>",
+      "css": ".ds-rank{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;color:var(--text,#334359);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:color .15s,background .15s;display:grid;grid-template-columns:26px minmax(0,1fr) 30% 32px;gap:9px;width:100%;min-height:33px;text-align:left;padding:0 9px;border-radius:7px;font-variant-numeric:tabular-nums}.ds-rank:hover{background:var(--tint,#f3f6fb);color:var(--blue,#275de1)}.ds-rank:focus-visible{outline:2px solid var(--blue,#275de1);outline-offset:2px}.ds-rank:disabled{opacity:.43;cursor:default}@media(prefers-reduced-motion:reduce){.ds-rank{transition:none}}.ds-rank b{font:italic 650 15px ui-rounded,Arial,sans-serif;color:var(--muted,#62728a);letter-spacing:.005em}.ds-rank b:first-child{color:#bd322c}.ds-rank span{font-size:15px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-rank i{background:#8753df;height:6px;border-radius:3px;opacity:.91}.ds-rank strong{text-align:right;font-size:14px;font-weight:580}"
+    },
+    {
+      "name": "侧栏详情",
+      "kind": "card",
+      "description": "沿用排行面板展示所选词的分类和来源统计。",
+      "refersTo": "panel",
+      "html": "<aside class=\"ds-panel\"><h2><i></i>人工智能</h2><p>科技数码 · 71 条相关资讯</p></aside>",
+      "css": ".ds-panel{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;padding:20px clamp(19px,1.8vw,29px) 24px;border-radius:16px;color:var(--ink,#172641);background:var(--paper,#fff);box-shadow:var(--elevation,0 5px 24px #2035640b,0 1px 5px #2742700b);}.ds-panel h2{display:flex;align-items:center;margin:0;gap:9px;font-size:23px;font-weight:680;line-height:1.45}.ds-panel i{height:13px;width:13px;border-radius:50%;background:#8753df}.ds-panel p{margin:7px 0 0;color:var(--muted,#62728a);font-size:13px;line-height:1.65}"
+    },
+    {
+      "name": "关键词节点",
+      "kind": "custom",
+      "description": "标签用画布色描边，指针悬停和键盘聚焦时突出外圈。",
+      "refersTo": "term",
+      "html": "<svg class=\"ds-graph\" width=\"140\" height=\"92\" viewBox=\"0 0 140 92\"><g class=\"ds-term\" tabindex=\"0\" role=\"button\" aria-label=\"人工智能，71 条资讯\" aria-pressed=\"false\" transform=\"translate(70 35)\"><circle r=\"26\" fill=\"transparent\"/><circle class=\"ds-rim\" r=\"21\"/><circle r=\"17\" fill=\"currentColor\" stroke=\"var(--node-rim,#fff)\" stroke-width=\"2\"/><text y=\"36\">人工智能</text></g></svg>",
+      "css": ".ds-graph{background:var(--ground,#f6f9fe)}.ds-term{color:#8753df;cursor:pointer}.ds-term text{text-anchor:middle;font:640 16px -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;paint-order:stroke fill;stroke:var(--ground,#f6f9fe);stroke-width:5px;stroke-linejoin:round;fill:var(--graphtext,#24344d)}.ds-rim{fill:currentColor;fill-opacity:.11;stroke:currentColor;stroke-opacity:0}.ds-term:focus-visible{outline:0}.ds-term:hover .ds-rim,.ds-term:focus-visible .ds-rim,.ds-term[aria-pressed=true] .ds-rim{stroke-opacity:1;stroke-width:2;fill-opacity:.25}.ds-term:hover text,.ds-term[aria-pressed=true] text{font-weight:700}"
+    }
+  ],
+  "narrative": {
+    "northStar": "热点关系图",
+    "overview": "观潮把同一批资讯画成关系图，也排成能逐行比较的榜单。浅色点阵托住节点，侧栏用纯色底承载文字和数字。读者从圆点移到排行时，可以沿着相同的颜色认出分类。\n\n界面沿用热点地图的日夜两套配色。导航、筛选和返回操作位置稳定，选中话题后，原有侧栏让位给关联词和原文标题。",
+    "keyCharacteristics": [
+      "分类、关键词和资讯分别使用大圆、带标签的圆点和末梢小点。",
+      "操作使用蓝色，分类由颜色、名称和图标共同标识。",
+      "排行数字右对齐，原始标题可以换行。"
+    ],
+    "rules": [
+      {
+        "name": "The Category Rule",
+        "body": "同一分类的关键词、排行条和占比条使用相同的基色，切换主题时保持一致。",
+        "section": "colors"
+      },
+      {
+        "name": "The Alignment Rule",
+        "body": "名次和计数使用等宽数字，计数列靠右，词名只占中间的可用宽度。",
+        "section": "typography"
+      },
+      {
+        "name": "The Panel Rule",
+        "body": "阴影标出画布上的独立面板，同一面板内用细线和间距分组。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 让当前导航同时呈现蓝色文字和底线，键盘焦点另加轮廓。",
+      "Do 让用户从词名和圆点都能打开相应的资讯。",
+      "Do 在统计说明中写明样本范围和提及口径。"
+    ],
+    "donts": [
+      "Don't 只用颜色区分类别，省去名称或图例。",
+      "Don't 把同现线画成带方向的因果箭头。",
+      "Don't 让排行里的单行省略影响详情中的原始标题。"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+# 使用不同的 Compose 项目名启动各项目。只对同机的宿主后端开放。
+services:
+  hotspots:
+    build: ./service
+    environment:
+      HOTSPOTS_PROJECT: ${HOTSPOTS_PROJECT:?Set an independent project ID}
+      HOTSPOTS_SECRET: ${HOTSPOTS_SECRET:?Set a project-only server secret}
+      HOTSPOTS_DISABLED_SOURCES: ${HOTSPOTS_DISABLED_SOURCES:-}
+    ports:
+      - "127.0.0.1:${HOTSPOTS_HOST_PORT:-9095}:9095"
+    volumes:
+      - runtime:/opt/hotspots/runtime
+    restart: unless-stopped
+volumes:
+  runtime:

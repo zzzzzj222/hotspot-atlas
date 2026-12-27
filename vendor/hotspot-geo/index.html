@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>热点地图</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./hotspot-geo.css">
+  <style>body { margin: 0; background: #081527 } #map { --geo-height: 100dvh }</style>
+</head>
+<body>
+  <main id="map"></main>
+  <script type="module">
+    import { mountHotspotGeo } from './hotspot-geo.js'
+    mountHotspotGeo(document.querySelector('#map'), { theme: 'dark' })
+  </script>
+</body>
+</html>

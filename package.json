@@ -1,0 +1,28 @@
+{
+  "name": "hotspot-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "观潮 · 中文热点知识图谱、榜单与地图",
+  "license": "MIT",
+  "repository": "github:zzzzzj222/hotspot-atlas",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "sh start.sh",
+    "test": "node --test tests/*.test.mjs vendor/hotspot-geo/tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "lucide-vue-next": "0.511.0",
+    "maplibre-gl": "5.24.2",
+    "three": "0.170.0",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.2",
+    "playwright": "1.64.1",
+    "vite": "7.3.8"
+  }
+}
